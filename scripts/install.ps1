@@ -7,7 +7,7 @@
   .\scripts\install.ps1 -Target all -Lang en
 #>
 param(
-    [ValidateSet('copilot', 'claude', 'gemini', 'all')] [string] $Target = 'copilot',
+    [ValidateSet('copilot', 'claude', 'gemini', 'antigravity', 'all')] [string] $Target = 'copilot',
     [ValidateSet('id', 'en', 'both')] [string] $Lang = 'both',
     [string] $HomeDir = $HOME
 )
@@ -41,4 +41,5 @@ function Install-Gemini {
 
 if ($Target -in 'copilot', 'all') { Install-Skills (Join-Path $HomeDir '.copilot\skills') }
 if ($Target -in 'claude', 'all') { Install-Skills (Join-Path $HomeDir '.claude\skills') }
+if ($Target -in 'antigravity', 'all') { Install-Skills (Join-Path $HomeDir '.gemini\config\skills') }
 if ($Target -in 'gemini', 'all') { Install-Gemini }

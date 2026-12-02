@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install the thinking-pattern skills/prompts.
-# Usage: ./scripts/install.sh [copilot|claude|gemini|all] [id|en|both]
+# Usage: ./scripts/install.sh [copilot|claude|antigravity|gemini|all] [id|en|both]
 set -euo pipefail
 target="${1:-copilot}"; lang="${2:-both}"
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -33,7 +33,8 @@ install_gemini() {
 case "$target" in
   copilot) install_skills "$HOME/.copilot/skills" ;;
   claude)  install_skills "$HOME/.claude/skills" ;;
+  antigravity) install_skills "$HOME/.gemini/config/skills" ;;
   gemini)  install_gemini ;;
-  all)     install_skills "$HOME/.copilot/skills"; install_skills "$HOME/.claude/skills"; install_gemini ;;
-  *) echo "target must be copilot|claude|gemini|all" >&2; exit 1 ;;
+  all)     install_skills "$HOME/.copilot/skills"; install_skills "$HOME/.claude/skills"; install_skills "$HOME/.gemini/config/skills"; install_gemini ;;
+  *) echo "target must be copilot|claude|antigravity|gemini|all" >&2; exit 1 ;;
 esac

@@ -7,6 +7,7 @@ Skill dan system prompt "pola pikir agen teliti" agar model cepat seperti **Gemi
 [Bahasa Indonesia](#bahasa-indonesia) · [English](#english)
 
 ```
+plugin.json                    # manifest plugin Google Antigravity
 skills/
   pola-pikir/SKILL.md          # skill (Bahasa Indonesia)
   thinking-pattern/SKILL.md    # skill (English)
@@ -39,7 +40,8 @@ cd gemini-3.8-flash-skills
 |---|---|
 | `copilot` | `~/.copilot/skills/` (GitHub Copilot CLI/app) |
 | `claude` | `~/.claude/skills/` (Claude Code) |
-| `gemini` | Menambahkan system prompt ke `~/.gemini/GEMINI.md` (Gemini CLI). Aman dijalankan ulang. |
+| `antigravity` | `~/.gemini/config/skills/` (Google Antigravity App/IDE/CLI, skill global) |
+| `gemini` | Menambahkan system prompt ke `~/.gemini/GEMINI.md` (Gemini CLI & aturan global Antigravity). Aman dijalankan ulang. |
 | `all` | Semua di atas |
 
 ### Cara pakai
@@ -51,13 +53,25 @@ Setelah instalasi, mulai sesi baru lalu pilih model Gemini 3.8 Flash. Panggil:
 ```
 atau cukup tulis "kerjakan dengan teliti". Agen akan memuat skill secara otomatis bila relevan.
 
-**2. Gemini CLI**
+**2. Google Antigravity (App, IDE, CLI)**
+Repo ini sekaligus *plugin* Antigravity. Pilih salah satu:
+- **Plugin (paling mudah):**
+  ```bash
+  agy plugin install https://github.com/Rasyihan321/gemini-3.8-flash-skills
+  ```
+  Lalu buka **Customizations → Installed** untuk memastikan plugin aktif.
+- **Skill global tanpa plugin:** `.\scripts\install.ps1 -Target antigravity` (menyalin ke `~/.gemini/config/skills/`).
+- **Per proyek (dibagikan ke tim):** salin folder `skills/pola-pikir` ke `<proyek>/.agents/skills/pola-pikir`.
+
+Pakai dengan model Gemini 3.8 Flash: ketik `/pola-pikir <tugas>`, atau biarkan agen memilih skill sendiri. Supaya pola pikir **selalu aktif** di setiap percakapan, jalankan juga `-Target gemini` (menambahkan aturan ke `~/.gemini/GEMINI.md`, yang dibaca Antigravity sebagai rule global).
+
+**3. Gemini CLI**
 Jalankan `install` dengan target `gemini`, atau salin isi `prompts/system-prompt.id.md` ke `GEMINI.md` di root proyek Anda.
 
-**3. Google AI Studio**
+**4. Google AI Studio**
 Salin isi `prompts/system-prompt.id.md` ke kolom **System instructions**.
 
-**4. Gemini API (Python)**
+**5. Gemini API (Python)**
 ```python
 from google import genai
 from google.genai import types
@@ -72,7 +86,7 @@ resp = client.models.generate_content(
 print(resp.text)
 ```
 
-**5. Model/aplikasi lain**
+**6. Model/aplikasi lain**
 Isi `prompts/` adalah teks biasa: tempel sebagai system prompt / custom instructions di ChatGPT, Cursor, Continue, dll.
 
 ### Benchmark
@@ -96,10 +110,13 @@ cd gemini-3.8-flash-skills
 ./scripts/install.sh all en
 ```
 
-Targets: `copilot` → `~/.copilot/skills/`, `claude` → `~/.claude/skills/`, `gemini` → appends the prompt to `~/.gemini/GEMINI.md` (idempotent), `all` → everything.
+Targets: `copilot` → `~/.copilot/skills/`, `claude` → `~/.claude/skills/`, `antigravity` → `~/.gemini/config/skills/`, `gemini` → appends the prompt to `~/.gemini/GEMINI.md` (idempotent; also a global Antigravity rule), `all` → everything.
 
 ### Usage
 
+- **Google Antigravity (App/IDE/CLI):** this repo is also an Antigravity plugin:
+  `agy plugin install https://github.com/Rasyihan321/gemini-3.8-flash-skills`.
+  Alternatives: `install.ps1 -Target antigravity` (global skill), or copy `skills/thinking-pattern` to `<project>/.agents/skills/` (per project). Use `/thinking-pattern <task>`; add `-Target gemini` to make it always-on.
 - **GitHub Copilot / Claude Code:** start a new session, select Gemini 3.8 Flash, then run `/thinking-pattern <your task>` or just say "work carefully".
 - **Gemini CLI:** install with target `gemini`, or copy `prompts/system-prompt.en.md` into your project's `GEMINI.md`.
 - **Google AI Studio:** paste `prompts/system-prompt.en.md` into **System instructions**.

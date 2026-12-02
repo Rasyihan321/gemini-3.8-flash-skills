@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "thinking-pattern-skills",
+  "displayName": "Thinking Pattern",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "description": "Careful-agent thinking pattern (ID/EN) so fast models understand, plan, act, verify, then answer briefly and honestly.",
+  "suggestedPrompts": [
+    "/pola-pikir perbaiki bug di proyek ini dengan teliti",
+    "/thinking-pattern fix the failing test in this project carefully"
+  ],
+  "author": {
+    "name": "Rasyihan321",
+    "url": "https://github.com/Rasyihan321"
+  },
+  "homepage": "https://github.com/Rasyihan321/gemini-3.8-flash-skills",
+  "repository": "https://github.com/Rasyihan321/gemini-3.8-flash-skills",
+  "license": "CC-BY-4.0",
+  "keywords": ["thinking", "prompt-engineering", "agent-skills", "verification", "indonesian"]
+}
