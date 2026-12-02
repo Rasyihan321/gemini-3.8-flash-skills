@@ -1,0 +1,40 @@
+﻿{
+    "bab":  [
+                {
+                    "sub":  [
+                                {
+                                    "paragraf":  [
+                                                     "Perkembangan teknologi informasi di lingkungan kampus menuntut infrastruktur jaringan yang andal dan aman. Setiap hari ribuan mahasiswa, dosen, dan staf mengakses layanan akademik daring, sehingga gangguan kecil pada jaringan dapat berdampak besar terhadap proses belajar mengajar dan administrasi."
+                                                 ],
+                                    "judul":  "Latar Belakang"
+                                },
+                                {
+                                    "paragraf":  [
+                                                     "Penelitian ini merumuskan bagaimana tingkat kerentanan jaringan kampus terhadap serangan umum serta langkah mitigasi yang paling efektif. Batasan penelitian mencakup jaringan nirkabel gedung fakultas teknik selama satu semester."
+                                                 ],
+                                    "judul":  "Rumusan Masalah dan Batasan Penelitian pada Jaringan Kampus Universitas Nusantara Contoh"
+                                }
+                            ],
+                    "judul":  "Pendahuluan"
+                },
+                {
+                    "sub":  [
+                                {
+                                    "paragraf":  [
+                                                     "Keamanan jaringan adalah upaya melindungi kerahasiaan, integritas, dan ketersediaan data yang melintas di dalam jaringan komputer dari akses yang tidak sah.",
+                                                     "Model CIA menjadi kerangka dasar yang digunakan untuk menilai apakah suatu kontrol keamanan sudah memadai atau masih memerlukan perbaikan lebih lanjut."
+                                                 ],
+                                    "judul":  "Keamanan Jaringan"
+                                },
+                                {
+                                    "paragraf":  [
+                                                     "Protokol jaringan mengatur tata cara perangkat saling bertukar data, mulai dari pengalamatan, pengiriman paket, hingga mekanisme enkripsi yang menjaga data tetap aman selama transmisi."
+                                                 ],
+                                    "judul":  "Protokol"
+                                }
+                            ],
+                    "judul":  "Tinjauan Pustaka"
+                }
+            ]
+}
+
